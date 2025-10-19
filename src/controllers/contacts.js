@@ -6,6 +6,9 @@ import {
   updateContact,
   deleteContact,
 } from "../services/contacts.js";
+import { saveFileToCloudinary } from "../utils/saveFileToCloudinary.js";
+import { saveFileToUploadDir } from "../utils/saveFileToUploadDir.js";
+import { getEnvVar } from "../utils/getEnvVar.js";
 
 export const getAllContacts = async (req, res) => {
   const userId = req.user._id;
@@ -46,15 +49,44 @@ export const getContactById = async (req, res) => {
 };
 
 export const createContact = async (req, res) => {
-  if (!req.body.name || !req.body.phoneNumber || !req.body.contactType) {
+  const { name, phoneNumber, contactType } = req.body;
+  const photo = req.file;
+  let photoUrl;
+
+  if (!name || !phoneNumber || !contactType) {
     throw createHttpError(400, "Missing required fields");
   }
-  const newContact = await addContact(req.body, req.user._id);
+
+  if (photo) {
+    if (getEnvVar("ENABLE_CLOUDINARY") === "true") {
+      photoUrl = await saveFileToCloudinary(photo);
+    } else {
+      photoUrl = await saveFileToUploadDir(photo);
+    }
+  }
+
+  const newContact = await addContact({ ...req.body, photo: photoUrl }, req.user._id);
   res.status(201).json({ status: 201, message: "Contact created!", data: newContact });
 };
 
 export const patchContact = async (req, res) => {
-  const updatedContact = await updateContact(req.params.contactId, req.body, req.user._id);
+  const photo = req.file;
+  let photoUrl;
+
+  if (photo) {
+    if (getEnvVar("ENABLE_CLOUDINARY") === "true") {
+      photoUrl = await saveFileToCloudinary(photo);
+    } else {
+      photoUrl = await saveFileToUploadDir(photo);
+    }
+  }
+
+  const updatedContact = await updateContact(
+    req.params.contactId,
+    { ...req.body, photo: photoUrl },
+    req.user._id
+  );
+
   if (!updatedContact) throw createHttpError(404, "Contact not found");
   res.json({ status: 200, message: "Contact updated!", data: updatedContact });
 };

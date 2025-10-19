@@ -1,4 +1,5 @@
 import { Router } from "express";
+import multer from "multer";
 import {
   getAllContacts,
   getContactById,
@@ -16,26 +17,14 @@ import {
 import authenticate from "../middlewares/authenticate.js";
 
 const router = Router();
+const upload = multer({ dest: "temp/" });
 
 router.use(authenticate);
 
 router.get("/", ctrlWrapper(getAllContacts));
-
 router.get("/:contactId", isValidId, ctrlWrapper(getContactById));
-
-router.post(
-  "/",
-  validateBody(createContactSchema),
-  ctrlWrapper(createContact)
-);
-
-router.patch(
-  "/:contactId",
-  isValidId,
-  validateBody(updateContactSchema),
-  ctrlWrapper(patchContact)
-);
-
+router.post("/", upload.single("photo"), validateBody(createContactSchema), ctrlWrapper(createContact));
+router.patch("/:contactId", isValidId, upload.single("photo"), validateBody(updateContactSchema), ctrlWrapper(patchContact));
 router.delete("/:contactId", isValidId, ctrlWrapper(removeContact));
 
 export default router;
