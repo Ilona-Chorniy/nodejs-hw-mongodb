@@ -7,7 +7,10 @@
   "scripts": {
     "start": "node ./src/index.js",
     "dev": "nodemon src/index.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "npm run build-docs",
+    "build-docs": "redocly bundle docs/openapi.yaml --ext json -o docs/swagger.json",
+    "preview-docs": "redocly preview --product=redoc"
   },
   "keywords": [],
   "author": "Ilona Chorniy <ilonachorniy26@gmail.com>",
@@ -22,6 +25,7 @@
   "homepage": "https://github.com/Ilona-Chorniy/nodejs-hw-mongodb#readme",
   "devDependencies": {
     "@eslint/js": "^9.35.0",
+    "@redocly/cli": "^2.7.0",
     "eslint": "^9.35.0",
     "globals": "^16.4.0",
     "nodemon": "^3.1.10"
@@ -40,6 +44,7 @@
     "multer": "^2.0.2",
     "nodemailer": "^7.0.9",
     "pino-http": "^10.5.0",
-    "pino-pretty": "^13.1.1"
+    "pino-pretty": "^13.1.1",
+    "swagger-ui-express": "^5.0.1"
   }
 }

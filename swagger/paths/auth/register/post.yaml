@@ -1,0 +1,53 @@
+tags:
+  - Auth
+summary: Create new account
+operationId: createAccount
+description: 'Register a new user in the system'
+requestBody:
+  content:
+    application/json:
+      schema:
+        type: object
+        required:
+          - email
+          - password
+        properties:
+          email:
+            description: Email to register
+            type: string
+            example: jane.doe@example.com
+          password:
+            description: Choose a secure password
+            type: string
+            example: StrongPass123
+responses:
+  '201':
+    description: Account successfully created
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - status
+            - message
+            - result
+          properties:
+            status:
+              type: integer
+              example: 201
+            message:
+              type: string
+              example: 'New account created successfully'
+            result:
+              type: object
+              required:
+                - userId
+                - email
+              properties:
+                userId:
+                  type: string
+                  example: 64fa123bc456def7890abcd1
+                email:
+                  type: string
+                  example: jane.doe@example.com
+security: []
