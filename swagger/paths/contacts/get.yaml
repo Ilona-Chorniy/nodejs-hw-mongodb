@@ -7,17 +7,51 @@ security:
   - bearerAuth: []
 parameters:
   - in: query
-    name: limit
+    name: page
+    schema:
+      type: integer
+      example: 1
+    description: Page number for pagination
+  - in: query
+    name: perPage
     schema:
       type: integer
       example: 10
-    description: Maximum number of contacts to return
+    description: Number of contacts per page
   - in: query
-    name: offset
+    name: sortBy
     schema:
-      type: integer
-      example: 0
-    description: Number of contacts to skip
+      type: string
+      enum:
+        - name
+        - email
+      example: name
+    description: Field to sort by
+  - in: query
+    name: sortOrder
+    schema:
+      type: string
+      enum:
+        - asc
+        - desc
+      example: asc
+    description: Sort order
+  - in: query
+    name: type
+    schema:
+      type: string
+      enum:
+        - work
+        - home
+        - personal
+      example: personal
+    description: Filter by contact type
+  - in: query
+    name: isFavourite
+    schema:
+      type: boolean
+      example: true
+    description: Filter by favourite status
 responses:
   '200':
     description: Successfully retrieved contacts
@@ -35,10 +69,39 @@ responses:
               example: 200
             message:
               type: string
-              example: Contacts retrieved successfully
+              example: Successfully found contacts!
             data:
-              type: array
-              items:
-                $ref: '../../components/schemas/contact.yaml'
+              type: object
+              required:
+                - data
+                - page
+                - perPage
+                - totalItems
+                - totalPages
+                - hasPreviousPage
+                - hasNextPage
+              properties:
+                data:
+                  type: array
+                  items:
+                    $ref: '../../components/schemas/contact.yaml'
+                page:
+                  type: integer
+                  example: 1
+                perPage:
+                  type: integer
+                  example: 10
+                totalItems:
+                  type: integer
+                  example: 50
+                totalPages:
+                  type: integer
+                  example: 5
+                hasPreviousPage:
+                  type: boolean
+                  example: false
+                hasNextPage:
+                  type: boolean
+                  example: true
   '401':
     $ref: '../../components/responses/401.yaml'

@@ -1,14 +1,42 @@
 type: object
 required:
   - name
-  - email
+  - phoneNumber
+  - contactType
 properties:
+  _id:
+    type: string
+    example: '64f7a3e8b2c4d56789abcd12'
   name:
     type: string
     example: John Doe
+  phoneNumber:
+    type: string
+    example: '+380501234567'
   email:
     type: string
     example: john@example.com
-  phone:
+  isFavourite:
+    type: boolean
+    example: false
+  contactType:
     type: string
-    example: '+380501234567'
+    enum:
+      - work
+      - home
+      - personal
+    example: personal
+  photo:
+    type: string
+    example: 'https://res.cloudinary.com/example/image.jpg'
+  userId:
+    type: string
+    example: '64f7a3e8b2c4d56789abcd13'
+  createdAt:
+    type: string
+    format: date-time
+    example: '2024-01-15T10:30:00.000Z'
+  updatedAt:
+    type: string
+    format: date-time
+    example: '2024-01-15T10:30:00.000Z'
